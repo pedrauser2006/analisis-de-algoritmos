@@ -1,236 +1,249 @@
 <template>
-  <div class="sorts">
-    <!-- TÍTULO -->
-    <h1 class="titulo">Sorts</h1>
+  <div class="full-width">
+    <div class="sorts">
+      <!-- TÍTULO -->
+      <h1 class="titulo">Sorts</h1>
 
-    <!-- LIENZO -->
-    <div class="lienzo-sorts" :class="{ scroll: necesitaScroll }">
-      <p v-if="valores.length === 0" class="mensaje">
-        Genera un arreglo para ver los cuadrados aquí
-      </p>
+      <!-- LIENZO -->
+      <div class="lienzo-sorts" :class="{ scroll: necesitaScroll }">
+        <p v-if="valores.length === 0" class="mensaje">
+          Genera un arreglo para ver los cuadrados aquí
+        </p>
 
-      <div class="contenedor-cuadrados">
-        <div
-          v-for="(valor, index) in valores"
-          :key="index"
-          class="cuadrado"
-          :style="getStyle(valor)"
-        >
-          {{ valor }}
-        </div>
-      </div>
-    </div>
-
-    <div class="controles">
-      <!-- 🔷 INPUTS -->
-      <div class="grupo-inputs">
-        <div class="custom-select">
-          <div class="select-label" @click="toggleModo">
-            <span>{{ modo === "random" ? "Random" : "Manual" }}</span>
-            <span class="flecha">▼</span>
-          </div>
-
-          <div v-if="abrirModo" class="custom-options">
-            <div
-              @click.stop="
-                modo = 'random';
-                abrirModo = false;
-              "
-            >
-              Random
-            </div>
-
-            <div
-              @click.stop="
-                modo = 'manual';
-                abrirModo = false;
-              "
-            >
-              Manual
-            </div>
+        <div class="contenedor-cuadrados">
+          <div
+            v-for="(valor, index) in valores"
+            :key="index"
+            class="cuadrado"
+            :style="getStyle(valor)"
+          >
+            {{ valor }}
           </div>
         </div>
-
-        <template v-if="modo === 'random'">
-          <input
-            v-model.number="cantidad"
-            type="number"
-            placeholder="Cantidad"
-            class="input"
-          />
-          <input
-            v-model.number="min"
-            type="number"
-            placeholder="Límite inferior"
-            class="input"
-          />
-          <input
-            v-model.number="max"
-            type="number"
-            placeholder="Límite superior"
-            class="input"
-          />
-        </template>
-
-        <template v-else>
-          <input
-            v-model="entradaManual"
-            type="text"
-            placeholder="Ej: 10,20,30"
-            class="input"
-          />
-        </template>
       </div>
 
-      <!-- 🔷 GENERAR / LIMPIAR -->
-      <div class="grupo-acciones">
-        <button @click="generar" class="btn verde">Generar</button>
-        <button @click="limpiar" class="btn rojo">Limpiar</button>
+      <div class="controles">
+        <!-- 🔷 INPUTS -->
+        <div class="grupo-inputs">
+          <div class="custom-select">
+            <div class="select-label" @click="toggleModo">
+              <span>{{ modo === "random" ? "Random" : "Manual" }}</span>
+              <span class="flecha">▼</span>
+            </div>
 
-        <!-- 🔥 NUEVO -->
-        <button @click="mostrarHelp = true" class="btn help">Help</button>
-      </div>
+            <div v-if="abrirModo" class="custom-options">
+              <div
+                @click.stop="
+                  modo = 'random';
+                  abrirModo = false;
+                "
+              >
+                Random
+              </div>
 
-      <!-- 🔷 HERRAMIENTAS -->
-      <div class="grupo-tools">
-        <button @click="abrirExportar" class="btn verde soft">Exportar</button>
-        <button @click="abrirImportar" class="btn amarillo soft">
-          Importar
-        </button>
-
-        <button @click="toggleOrden" class="btn amarillo">
-          {{ orden === "asc" ? "Ascendente" : "Descendente" }}
-        </button>
-
-        <button @click="play" class="btn play">▶</button>
-      </div>
-    </div>
-
-    <div v-if="mostrarSorts" class="panel-sorts-overlay">
-      <div class="panel-sorts">
-        <button
-          type="button"
-          @click="setAlgoritmo('selection')"
-          :class="['btn-sort', algoritmo === 'selection' ? 'activo' : '']"
-        >
-          Selection Sort
-        </button>
-
-        <button
-          type="button"
-          @click="setAlgoritmo('insertion')"
-          :class="['btn-sort', algoritmo === 'insertion' ? 'activo' : '']"
-        >
-          Insertion Sort
-        </button>
-
-        <button
-          type="button"
-          @click="setAlgoritmo('merge')"
-          :class="['btn-sort', algoritmo === 'merge' ? 'activo' : '']"
-        >
-          Merge Sort
-        </button>
-
-        <button
-          type="button"
-          @click="setAlgoritmo('shell')"
-          :class="['btn-sort', algoritmo === 'shell' ? 'activo' : '']"
-        >
-          Shell Sort
-        </button>
-
-        <button type="button" @click="mostrarSorts = false" class="cerrar">
-          ✖
-        </button>
-      </div>
-    </div>
-
-    <div v-if="mostrarStats" class="panel-stats">
-      <h3>Stats - {{ nombreAlgoritmo }}</h3>
-
-      <p><strong>Tiempo:</strong> {{ tiempoTotal }}s</p>
-
-      <p><strong>Inicial:</strong></p>
-      <p>{{ arregloInicial }}</p>
-
-      <p><strong>Ordenado:</strong></p>
-      <p>{{ arregloOrdenado }}</p>
-
-      <p><strong>Registro:</strong></p>
-
-      <div class="log-box" ref="logBox">
-        <p v-for="(l, i) in logs" :key="i">{{ l }}</p>
-      </div>
-      <button @click="reiniciar" class="btn-reiniciar">Reiniciar</button>
-    </div>
-
-    <teleport to="body">
-      <div v-if="mostrarExportar" class="modal-overlay">
-        <div class="modal-custom">
-          <h3>Exportar Arreglo</h3>
-
-          <input v-model="nombreArchivo" class="input" />
-
-          <p v-if="mensajeExportar" class="mensaje-error">
-            {{ mensajeExportar }}
-          </p>
-
-          <div class="opciones">
-            <button @click="exportar('json')">JSON</button>
-            <button @click="exportar('csv')">CSV</button>
-            <button @click="exportar('txt')">TXT</button>
+              <div
+                @click.stop="
+                  modo = 'manual';
+                  abrirModo = false;
+                "
+              >
+                Manual
+              </div>
+            </div>
           </div>
 
-          <button class="btn-cerrar" @click="mostrarExportar = false">
-            Cerrar
+          <template v-if="modo === 'random'">
+            <input
+              v-model.number="cantidad"
+              type="number"
+              placeholder="Cantidad"
+              class="input"
+            />
+            <input
+              v-model.number="min"
+              type="number"
+              placeholder="Límite inferior"
+              class="input"
+            />
+            <input
+              v-model.number="max"
+              type="number"
+              placeholder="Límite superior"
+              class="input"
+            />
+          </template>
+
+          <template v-else>
+            <input
+              v-model="entradaManual"
+              type="text"
+              placeholder="Ej: 10,20,30"
+              class="input"
+            />
+          </template>
+        </div>
+
+        <!-- 🔷 GENERAR / LIMPIAR -->
+        <div class="grupo-acciones">
+          <button @click="generar" class="btn verde">Generar</button>
+          <button @click="limpiar" class="btn rojo">Limpiar</button>
+
+          <!-- 🔥 NUEVO -->
+          <button @click="mostrarHelp = true" class="btn help">Help</button>
+        </div>
+
+        <!-- 🔷 HERRAMIENTAS -->
+        <div class="grupo-tools">
+          <button @click="abrirExportar" class="btn verde soft">
+            Exportar
+          </button>
+          <button @click="abrirImportar" class="btn amarillo soft">
+            Importar
+          </button>
+
+          <button @click="toggleOrden" class="btn amarillo">
+            {{ orden === "asc" ? "Ascendente" : "Descendente" }}
+          </button>
+
+          <button @click="play" class="btn play">▶</button>
+        </div>
+      </div>
+
+      <div v-if="mostrarSorts" class="panel-sorts-overlay">
+        <div class="panel-sorts">
+          <button
+            type="button"
+            @click="setAlgoritmo('selection')"
+            :class="['btn-sort', algoritmo === 'selection' ? 'activo' : '']"
+          >
+            Selection Sort
+          </button>
+
+          <button
+            type="button"
+            @click="setAlgoritmo('insertion')"
+            :class="['btn-sort', algoritmo === 'insertion' ? 'activo' : '']"
+          >
+            Insertion Sort
+          </button>
+
+          <button
+            type="button"
+            @click="setAlgoritmo('merge')"
+            :class="['btn-sort', algoritmo === 'merge' ? 'activo' : '']"
+          >
+            Merge Sort
+          </button>
+
+          <button
+            type="button"
+            @click="setAlgoritmo('shell')"
+            :class="['btn-sort', algoritmo === 'shell' ? 'activo' : '']"
+          >
+            Shell Sort
+          </button>
+
+          <button type="button" @click="mostrarSorts = false" class="cerrar">
+            ✖
           </button>
         </div>
       </div>
-    </teleport>
 
-    <teleport to="body">
-      <div v-if="mostrarImportar" class="modal-overlay">
-        <div class="modal-custom">
-          <h3>Importar Arreglo</h3>
+      <div v-if="mostrarStats" class="panel-stats">
+        <h3>Stats - {{ nombreAlgoritmo }}</h3>
 
-          <input type="file" @change="importarArchivo" />
+        <p><strong>Tiempo:</strong> {{ tiempoTotal }}s</p>
 
-          <button @click="mostrarImportar = false">Cerrar</button>
+        <p><strong>Inicial:</strong></p>
+        <p>{{ arregloInicial }}</p>
+
+        <p><strong>Ordenado:</strong></p>
+        <p>{{ arregloOrdenado }}</p>
+
+        <p><strong>Registro:</strong></p>
+
+        <div class="log-box" ref="logBox">
+          <p v-for="(l, i) in logs" :key="i">{{ l }}</p>
         </div>
+        <button @click="reiniciar" class="btn-reiniciar">Reiniciar</button>
       </div>
-    </teleport>
 
-    <teleport to="body">
-      <div v-if="mostrarHelp" class="modal-overlay">
-        <div class="modal-custom help-modal">
-          <h3>¿Cómo usar Sorts?</h3>
+      <teleport to="body">
+        <div v-if="mostrarExportar" class="modal-overlay">
+          <div class="modal-custom">
+            <h3>Exportar Arreglo</h3>
 
-          <ul class="help-list">
-            <li>
-              <strong>Modo Random:</strong> Genera números automáticamente
-            </li>
-            <li>
-              <strong>Modo Manual:</strong> Ingresa valores separados por comas
-            </li>
-            <li><strong>Generar:</strong> Crea el arreglo</li>
-            <li><strong>Limpiar:</strong> Borra todo</li>
-            <li>
-              <strong>Exportar:</strong> Guarda el arreglo (JSON, CSV, TXT)
-            </li>
-            <li><strong>Importar:</strong> Carga un archivo</li>
-            <li><strong>Ascendente:</strong> Cambia el orden</li>
-            <li><strong>▶ Play:</strong> Ejecuta el algoritmo</li>
-            <li><strong>Sorts:</strong> Elige el tipo de ordenamiento</li>
-            <li><strong>Stats:</strong> Muestra tiempo, pasos y resultado</li>
-          </ul>
+            <input v-model="nombreArchivo" class="input" />
 
-          <button class="btn-cerrar" @click="mostrarHelp = false">
-            Cerrar
-          </button>
+            <p v-if="mensajeExportar" class="mensaje-error">
+              {{ mensajeExportar }}
+            </p>
+
+            <div class="opciones">
+              <button @click="exportar('json')">JSON</button>
+              <button @click="exportar('csv')">CSV</button>
+              <button @click="exportar('txt')">TXT</button>
+            </div>
+
+            <button class="btn-cerrar" @click="mostrarExportar = false">
+              Cerrar
+            </button>
+          </div>
         </div>
-      </div>
-    </teleport>
+      </teleport>
+
+      <teleport to="body">
+        <div v-if="mostrarImportar" class="modal-overlay">
+          <div class="modal-custom">
+            <h3>Importar Arreglo</h3>
+
+            <input type="file" @change="importarArchivo" />
+
+            <button @click="mostrarImportar = false">Cerrar</button>
+          </div>
+        </div>
+      </teleport>
+
+      <teleport to="body">
+        <div v-if="mostrarHelp" class="modal-overlay">
+          <div class="modal-custom help-modal">
+            <h3>¿Cómo usar Sorts?</h3>
+
+            <ul class="help-list">
+              <li>
+                <strong>Modo Random:</strong> Genera números automáticamente
+              </li>
+              <li>
+                <strong>Modo Manual:</strong> Ingresa valores separados por
+                comas
+              </li>
+              <li><strong>Generar:</strong> Crea el arreglo</li>
+              <li><strong>Limpiar:</strong> Borra todo</li>
+              <li>
+                <strong>Exportar:</strong> Guarda el arreglo (JSON, CSV, TXT)
+              </li>
+              <li><strong>Importar:</strong> Carga un archivo</li>
+              <li><strong>Ascendente:</strong> Cambia el orden</li>
+              <li><strong>▶ Play:</strong> Ejecuta el algoritmo</li>
+              <li><strong>Sorts:</strong> Elige el tipo de ordenamiento</li>
+              <li><strong>Stats:</strong> Muestra tiempo, pasos y resultado</li>
+            </ul>
+
+            <button class="btn-cerrar" @click="mostrarHelp = false">
+              Cerrar
+            </button>
+          </div>
+        </div>
+      </teleport>
+
+      <teleport to="body">
+        <div v-if="mostrarBloqueo" class="bloqueo-overlay">
+          <div class="bloqueo-box">
+            {{ mensajeBloqueo }}
+          </div>
+        </div>
+      </teleport>
+    </div>
   </div>
 </template>
 
@@ -269,6 +282,9 @@ export default {
       abrirModo: false,
       intervaloTiempo: null,
       mostrarHelp: false,
+      ejecutando: false,
+      mensajeBloqueo: "",
+      mostrarBloqueo: false,
     };
   },
 
@@ -284,45 +300,53 @@ export default {
     },
 
     necesitaScroll() {
-      if (this.valores.length === 0) return false;
+      if (!this.valores.length) return false;
 
       const maxValor = Math.max(...this.valores);
 
-      const tamañoMin = 20;
-      const tamañoMax = 140;
+      const tamañoMin = 30;
+      const tamañoMax = 90;
 
       let anchoTotal = 0;
 
       this.valores.forEach((valor) => {
-        const escala = Math.sqrt(valor) / Math.sqrt(maxValor);
+        const escala = Math.sqrt(valor / maxValor);
         const tamaño = tamañoMin + escala * (tamañoMax - tamañoMin);
 
-        anchoTotal += tamaño + 20; // gap
+        anchoTotal += tamaño + 12; // gap real
       });
 
-      return anchoTotal > 800; // 🔥 ancho del lienzo aprox
+      return anchoTotal > 900; // 🔥 ajustado al lienzo
     },
   },
 
   methods: {
     getStyle(valor) {
+      if (!this.valores.length) return {};
+
       const maxValor = Math.max(...this.valores);
 
-      const tamañoMin = 20;
-      const tamañoMax = 140;
+      // 🔥 tamaño base FIJO (NO depende de n)
+      let tamañoBase = 28;
 
-      // 🔥 ESCALA NO LINEAL (CLAVE)
-      const escala = Math.sqrt(valor) / Math.sqrt(maxValor);
+      // 🔥 escala visual (tipo círculos)
+      const escala = Math.sqrt(valor / maxValor);
 
-      const tamaño = tamañoMin + escala * (tamañoMax - tamañoMin);
+      const tamaño = tamañoBase + escala * 25;
 
       return {
         width: tamaño + "px",
         height: tamaño + "px",
         fontSize: tamaño * 0.35 + "px",
+        flex: "0 0 auto",
       };
     },
+
     generar() {
+      if (this.ejecutando) {
+        this.mostrarMensajeBloqueo("Espera a que termine el ordenamiento");
+        return;
+      }
       if (this.modo === "random") {
         this.generarRandom();
       } else {
@@ -342,6 +366,9 @@ export default {
 
         this.valores.push(num);
       }
+
+      this.forzarRecalculo();
+      this.centrarScroll();
     },
 
     generarManual() {
@@ -351,9 +378,16 @@ export default {
         .split(",")
         .map((v) => parseInt(v.trim()))
         .filter((v) => !isNaN(v));
+
+      this.forzarRecalculo();
+      this.centrarScroll();
     },
 
     limpiar() {
+      if (this.ejecutando) {
+        this.mostrarMensajeBloqueo("Espera a que termine el ordenamiento");
+        return;
+      }
       this.valores = [];
       this.entradaManual = "";
     },
@@ -363,13 +397,23 @@ export default {
     },
 
     play() {
+      if (this.ejecutando) {
+        this.mostrarMensajeBloqueo("Espera a que termine el ordenamiento");
+        return;
+      }
       if (this.valores.length === 0) return;
 
       this.mostrarSorts = true;
     },
 
     async setAlgoritmo(tipo) {
+      if (this.ejecutando) {
+        this.mostrarMensajeBloqueo("Espera a que termine el ordenamiento");
+        return;
+      }
       this.algoritmo = tipo;
+
+      this.ejecutando = true;
 
       this.mostrarSorts = false;
 
@@ -403,6 +447,8 @@ export default {
       this.tiempoTotal = ((this.tiempoFin - this.tiempoInicio) / 1000).toFixed(
         3,
       );
+
+      this.ejecutando = false;
 
       // 🔥 guardar resultado final
       this.arregloOrdenado = [...this.valores];
@@ -600,6 +646,10 @@ export default {
     },
 
     reiniciar() {
+      if (this.ejecutando) {
+        this.mostrarMensajeBloqueo("Espera a que termine el ordenamiento");
+        return;
+      }
       this.valores = [...this.arregloInicial];
 
       this.arregloOrdenado = [];
@@ -689,6 +739,34 @@ export default {
 
     toggleModo() {
       this.abrirModo = !this.abrirModo;
+    },
+
+    forzarRecalculo() {
+      this.$nextTick(() => {
+        this.$forceUpdate();
+      });
+    },
+
+    centrarScroll() {
+      this.$nextTick(() => {
+        const contenedor = this.$el.querySelector(".lienzo-sorts");
+
+        if (!contenedor) return;
+
+        const scrollMax = contenedor.scrollWidth - contenedor.clientWidth;
+
+        // 🔥 centramos el scroll en el contenido real
+        contenedor.scrollLeft = scrollMax / 2;
+      });
+    },
+
+    mostrarMensajeBloqueo(msg) {
+      this.mensajeBloqueo = msg;
+      this.mostrarBloqueo = true;
+
+      setTimeout(() => {
+        this.mostrarBloqueo = false;
+      }, 1500);
     },
   },
 };

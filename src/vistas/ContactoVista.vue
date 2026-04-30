@@ -1,9 +1,6 @@
 <template>
   <section class="contacto">
-    <h2 class="titulo">Contacto / Acerca de</h2>
-
     <div class="card">
-
       <!-- FOTO PRINCIPAL -->
       <div class="foto-container">
         <img src="@/assets/Logo_UCB.png" alt="Autor" class="foto" />
@@ -38,7 +35,6 @@
         <p>nilmar.surci@ucb.edu.bo</p>
         <p><b>🚀 Versión:</b> 1.0</p>
       </div>
-
     </div>
   </section>
 </template>
@@ -63,7 +59,7 @@ export default {
   top: 20px;
   font-size: 28px;
   font-weight: 900;
-  font-family: 'Segoe UI Rounded', sans-serif;
+  font-family: "Segoe UI Rounded", sans-serif;
   color: #0b1220;
 }
 
@@ -117,7 +113,7 @@ export default {
 .duenos h3 {
   margin-bottom: 10px;
   color: #ff4500;
-  font-family: 'Segoe UI Rounded', sans-serif;
+  font-family: "Segoe UI Rounded", sans-serif;
 }
 
 .duenos ul {

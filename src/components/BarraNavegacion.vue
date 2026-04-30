@@ -69,7 +69,8 @@ export default {
         northwest: "Northwest",
         sorts: "Sorts",
       };
-      return mapa[this.algoritmoActual] || "Algoritmos";
+
+      return mapa[this.pestana] || "Algoritmos";
     },
     esActivo() {
       return ["johnson", "asignacion", "northwest", "sorts"].includes(

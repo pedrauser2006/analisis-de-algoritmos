@@ -3,34 +3,63 @@
     <header>
       <h1 class="titulo">Análisis de Algoritmos</h1>
 
-      <BarraNavegacion :pestana="pestana" :algoritmo="algoritmo" @cambiar="cambiarVista" />
+      <BarraNavegacion
+        :pestana="pestana"
+        :algoritmo="algoritmo"
+        @cambiar="cambiarVista"
+      />
     </header>
 
     <main class="cuerpo">
-      <div class="contenedor">
+      <div :class="['contenedor', { 'contenedor-sorts': pestana === 'sorts' }]">
         <Home v-if="pestana === 'inicio'" />
 
         <AlgoritmoVista v-else-if="pestana === 'algoritmo'" />
 
-        <GrafoVista v-else-if="pestana === 'grafo'" :initialNodes="graphNodes" :initialEdges="graphEdges"
-          @irMatriz="pestana = 'matriz'" @snapshot="actualizarSnapshot" />
+        <GrafoVista
+          v-else-if="pestana === 'grafo'"
+          :initialNodes="graphNodes"
+          :initialEdges="graphEdges"
+          @irMatriz="pestana = 'matriz'"
+          @snapshot="actualizarSnapshot"
+        />
 
-        <MatrizVista v-else-if="pestana === 'matriz'" :nodes="graphNodes" :edges="graphEdges"
-          @volver="pestana = 'grafo'" />
+        <MatrizVista
+          v-else-if="pestana === 'matriz'"
+          :nodes="graphNodes"
+          :edges="graphEdges"
+          @volver="pestana = 'grafo'"
+        />
 
-        <JohnsonVista v-else-if="pestana === 'johnson'" :nodes="graphNodes" :edges="graphEdges"
-          @volver="pestana = 'grafo'" />
+        <JohnsonVista
+          v-else-if="pestana === 'johnson'"
+          :nodes="graphNodes"
+          :edges="graphEdges"
+          @volver="pestana = 'grafo'"
+        />
 
-        <AsignacionVista v-else-if="pestana === 'asignacion'" :nodes="graphNodes" :edges="graphEdges"
-          @volver="pestana = 'grafo'" />
+        <AsignacionVista
+          v-else-if="pestana === 'asignacion'"
+          :nodes="graphNodes"
+          :edges="graphEdges"
+          @volver="pestana = 'grafo'"
+        />
 
         <!-- ✅ NUEVA VISTA NORTHWEST -->
-        <NorthwestVista v-else-if="pestana === 'northwest'" :nodes="graphNodes" :edges="graphEdges"
-          @volver="pestana = 'grafo'" />
+        <NorthwestVista
+          v-else-if="pestana === 'northwest'"
+          :nodes="graphNodes"
+          :edges="graphEdges"
+          @volver="pestana = 'grafo'"
+        />
 
-        <SortVista v-else-if="pestana === 'sorts'" :nodes="graphNodes" :edges="graphEdges"
-          @volver="pestana = 'grafo'" />
-          
+        <SortVista
+          v-else-if="pestana === 'sorts'"
+          :nodes="graphNodes"
+          :edges="graphEdges"
+          @volver="pestana = 'grafo'"
+        />
+
         <ContactoVista v-else-if="pestana === 'contacto'" />
 
         <Home v-else />
@@ -56,7 +85,6 @@ import AsignacionVista from "./vistas/AsignacionVista.vue";
 import NorthwestVista from "./vistas/NorthwestVista.vue";
 
 import SortVista from "./vistas/SortVista.vue";
-
 
 export default {
   name: "AplicacionPrincipal",
@@ -102,7 +130,7 @@ export default {
       if (
         vista === "johnson" ||
         vista === "asignacion" ||
-        vista === "northwest"||
+        vista === "northwest" ||
         vista === "sorts"
       ) {
         this.algoritmo = vista;
@@ -186,5 +214,28 @@ body {
   box-sizing: border-box;
   box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
   border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+/* 🔥 SOLO PARA SORT */
+.contenedor-sorts {
+  width: 96vw;
+  max-width: none;
+
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+
+  /* 🔥 ESTE ES EL BORDE QUE QUIERES */
+  border: 2px dashed rgba(212, 160, 23, 0.6);
+
+  /* 🔥 PARA QUE SE VEA COMO LOS DEMÁS */
+  border-radius: 18px;
+
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.03),
+    0 12px 30px rgba(15, 23, 42, 0.1);
+
+  padding: 22px;
+
+  background: #ffffff;
 }
 </style>
