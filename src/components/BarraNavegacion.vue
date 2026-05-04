@@ -36,6 +36,8 @@
         <div @click="seleccionarAlgoritmo('asignacion')">Asignación</div>
         <div @click="seleccionarAlgoritmo('northwest')">Northwest</div>
         <div @click="seleccionarAlgoritmo('sorts')">Sorts</div>
+        <div @click="seleccionarAlgoritmo('arboles')">Árboles</div>
+        <div @click="seleccionarAlgoritmo('kruskal')">Kruskal</div>
       </div>
     </div>
 
@@ -68,14 +70,21 @@ export default {
         asignacion: "Asignación",
         northwest: "Northwest",
         sorts: "Sorts",
+        arboles: "Arboles",
+        kruskal: "Kruskal",
       };
 
       return mapa[this.pestana] || "Algoritmos";
     },
     esActivo() {
-      return ["johnson", "asignacion", "northwest", "sorts"].includes(
-        this.pestana,
-      );
+      return [
+        "johnson",
+        "asignacion",
+        "northwest",
+        "sorts",
+        "arboles",
+        "kruskal",
+      ].includes(this.pestana);
     },
   },
   watch: {

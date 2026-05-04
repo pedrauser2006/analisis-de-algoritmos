@@ -60,6 +60,20 @@
           @volver="pestana = 'grafo'"
         />
 
+        <ArbolesVista
+          v-else-if="pestana === 'arboles'"
+          :nodes="graphNodes"
+          :edges="graphEdges"
+          @volver="pestana = 'grafo'"
+        />
+
+        <KruskalVista
+          v-else-if="pestana === 'kruskal'"
+          :nodes="graphNodes"
+          :edges="graphEdges"
+          @volver="pestana = 'grafo'"
+        />
+
         <ContactoVista v-else-if="pestana === 'contacto'" />
 
         <Home v-else />
@@ -80,11 +94,10 @@ import MatrizVista from "./vistas/MatrizVista.vue";
 import ContactoVista from "./vistas/ContactoVista.vue";
 import JohnsonVista from "./vistas/JohnsonVista.vue";
 import AsignacionVista from "./vistas/AsignacionVista.vue";
-
-/* ✅ IMPORT NUEVO */
 import NorthwestVista from "./vistas/NorthwestVista.vue";
-
 import SortVista from "./vistas/SortVista.vue";
+import ArbolesVista from "./vistas/ArbolesVista.vue";
+import KruskalVista from "./vistas/KruskalVista.vue";
 
 export default {
   name: "AplicacionPrincipal",
@@ -101,6 +114,8 @@ export default {
     AsignacionVista,
     NorthwestVista, // ✅ REGISTRADO
     SortVista,
+    ArbolesVista,
+    KruskalVista,
   },
 
   data() {
@@ -126,12 +141,13 @@ export default {
     cambiarVista(vista) {
       this.pestana = vista;
 
-      /* ✅ AGREGAMOS NORTHWEST */
       if (
         vista === "johnson" ||
         vista === "asignacion" ||
         vista === "northwest" ||
-        vista === "sorts"
+        vista === "sorts" ||
+        vista === "arboles" ||
+        vista === "kruskal"
       ) {
         this.algoritmo = vista;
       }
