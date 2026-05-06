@@ -4,8 +4,8 @@
       <h2 class="titulo">Kruskal</h2>
       <p class="subtitulo">
         Esta vista construye un grafo <b>no dirigido</b> y aplica Kruskal paso a
-        paso. Las aristas aceptadas se pintan en <b>verde</b> y las rechazadas
-        en <b>rojo</b> porque cierran ciclo.
+        paso. Las aristas aceptadas se resaltan en <b>verde</b> como parte de la
+        solución final.
       </p>
     </div>
 
@@ -47,6 +47,9 @@
       </button>
 
       <button class="btn btn-sec btn-icono" @click="abrirAyuda">?</button>
+      <button class="btn btn-sec" @click="abrirComoFunciona">
+        Cómo funciona
+      </button>
 
       <input
         ref="inputImportar"
@@ -171,10 +174,16 @@
           </div>
 
           <div v-else class="editor-empty">
-            <p>
-              Selecciona un nodo para crear una conexión o una arista para
-              editar su peso.
-            </p>
+            <div class="info-kruskal">
+              <p>Selecciona un nodo para renombrarlo o eliminarlo.</p>
+
+              <p>Selecciona una arista para editar su peso o eliminarla.</p>
+
+              <p>
+                Al ejecutar Kruskal, las aristas verdes mostrarán la solución
+                final.
+              </p>
+            </div>
           </div>
         </div>
       </aside>
@@ -184,7 +193,7 @@
       <div class="card paso">
         <div class="paso-header">
           <span class="badge">Paso a paso</span>
-          <h3>Aristas evaluadas</h3>
+          <h3>Aristas seleccionadas</h3>
         </div>
 
         <div class="tabla-wrap">
@@ -192,28 +201,19 @@
             <thead>
               <tr>
                 <th>#</th>
-                <th>Arista</th>
+                <th>Arista seleccionada</th>
                 <th>Peso</th>
-                <th>Decisión</th>
-                <th>Motivo</th>
               </tr>
             </thead>
 
             <tbody>
-              <tr v-for="(p, i) in pasos" :key="p.id + '-' + i">
+              <tr
+                v-for="(p, i) in pasos.filter((paso) => paso.aceptada)"
+                :key="p.id + '-' + i"
+              >
                 <td>{{ i + 1 }}</td>
                 <td>{{ p.desde }} — {{ p.hasta }}</td>
                 <td>{{ p.peso }}</td>
-                <td :class="p.aceptada ? 'aceptadaTabla' : 'rechazadaTabla'">
-                  {{ p.aceptada ? "Aceptada" : "Rechazada" }}
-                </td>
-                <td>
-                  {{
-                    p.aceptada
-                      ? "No forma ciclo"
-                      : "Se rechaza porque cierra ciclo / polígono"
-                  }}
-                </td>
               </tr>
             </tbody>
           </table>
@@ -308,30 +308,49 @@
                 <li>Minimización: ordena las aristas de menor a mayor.</li>
                 <li>Maximización: ordena las aristas de mayor a menor.</li>
                 <li>Una arista se acepta si no forma ciclo.</li>
-                <li>Una arista se rechaza si cierra ciclo o polígono.</li>
+                <li>
+                  Las aristas válidas se incorporan automáticamente a la
+                  solución final.
+                </li>
               </ul>
             </div>
           </div>
+          <div v-else-if="modal.tipo === 'comoFunciona'" class="modal-body">
+            <div class="ayuda-modal">
+              <p><b>¿Qué hace Kruskal?</b></p>
 
-          <div
-            v-else-if="modal.tipo === 'exportar'"
-            class="modal-body modal-exportar"
-          >
-            <label class="modal-label">Nombre del archivo</label>
+              <ul class="help-list">
+                <li>
+                  Construye un árbol de expansión conectando todos los nodos.
+                </li>
 
-            <input
-              ref="inputExportar"
-              v-model="modal.nombre"
-              class="modal-input"
-              type="text"
-              placeholder="Ej: grafo_kruskal"
-              @keydown.enter.prevent="confirmarExportar"
-            />
+                <li>
+                  Evita automáticamente las conexiones que formarían ciclos.
+                </li>
+
+                <li>En minimización selecciona los pesos menores.</li>
+
+                <li>En maximización selecciona los pesos mayores.</li>
+              </ul>
+
+              <hr class="help-divider" />
+
+              <p><b>Interpretación visual</b></p>
+
+              <ul class="help-list">
+                <li>Las aristas verdes representan la solución final.</li>
+
+                <li>El total muestra la suma de los pesos seleccionados.</li>
+              </ul>
+            </div>
           </div>
-
           <div class="modal-actions">
             <button class="btn btn-sec" @click="cerrarModal">
-              {{ modal.tipo === "ayuda" ? "Cerrar" : "Cancelar" }}
+              {{
+                modal.tipo === "ayuda" || modal.tipo === "comoFunciona"
+                  ? "Cerrar"
+                  : "Cancelar"
+              }}
             </button>
 
             <button
@@ -350,14 +369,6 @@
               @click="confirmarGuardarArista"
             >
               Guardar arista
-            </button>
-
-            <button
-              v-else-if="modal.tipo === 'exportar'"
-              class="btn"
-              @click="confirmarExportar"
-            >
-              Exportar
             </button>
           </div>
         </div>
@@ -381,7 +392,6 @@ import { DataSet } from "vis-data/standalone";
 
 const COLOR_NORMAL = "rgba(148, 163, 184, 0.75)";
 const COLOR_ACEPTADA = "#16a34a";
-const COLOR_RECHAZADA = "#dc2626";
 
 export default {
   name: "KruskalVista",
@@ -850,6 +860,22 @@ export default {
         hastaLabel: "",
       };
     },
+    abrirComoFunciona() {
+      this.modal = {
+        abierto: true,
+        tipo: "comoFunciona",
+        titulo: "Cómo funciona Kruskal",
+        nombre: "",
+        peso: "",
+        x: 0,
+        y: 0,
+        from: null,
+        to: null,
+        editId: null,
+        desdeLabel: "",
+        hastaLabel: "",
+      };
+    },
 
     confirmarGuardarNodo() {
       const nombre = (this.modal.nombre || "").trim();
@@ -1088,9 +1114,7 @@ export default {
 
         if (aceptada) {
           this.aristasAceptadas.push(arista);
-          this.pintarArista(arista.id, "aceptada");
-        } else {
-          this.pintarArista(arista.id, "rechazada");
+          this.pintarArista(arista.id);
         }
 
         await this.esperar(this.delayPaso);
@@ -1109,32 +1133,17 @@ export default {
       }
     },
 
-    pintarArista(edgeId, estado) {
-      if (estado === "aceptada") {
-        this.edgesData.update({
-          id: edgeId,
-          color: {
-            color: COLOR_ACEPTADA,
-            highlight: COLOR_ACEPTADA,
-            hover: COLOR_ACEPTADA,
-          },
-          width: 5,
-          dashes: false,
-        });
-      }
-
-      if (estado === "rechazada") {
-        this.edgesData.update({
-          id: edgeId,
-          color: {
-            color: COLOR_RECHAZADA,
-            highlight: COLOR_RECHAZADA,
-            hover: COLOR_RECHAZADA,
-          },
-          width: 4,
-          dashes: true,
-        });
-      }
+    pintarArista(edgeId) {
+      this.edgesData.update({
+        id: edgeId,
+        color: {
+          color: COLOR_ACEPTADA,
+          highlight: COLOR_ACEPTADA,
+          hover: COLOR_ACEPTADA,
+        },
+        width: 5,
+        dashes: false,
+      });
     },
 
     reiniciarResultado() {
@@ -1170,7 +1179,70 @@ export default {
     },
 
     exportarJSON() {
-      this.abrirModalExportar();
+      try {
+        if (this.network) {
+          this.network.storePositions();
+        }
+
+        let nombre = window.prompt(
+          "Nombre del archivo exportado:",
+          "grafo_kruskal",
+        );
+
+        if (nombre === null) return;
+
+        nombre = String(nombre).trim();
+        if (!nombre) nombre = "grafo_kruskal";
+
+        const payload = {
+          version: 1,
+          tipo: "kruskal",
+          modo: this.modo,
+          exportedAt: new Date().toISOString(),
+          state: {
+            contadorNodos: this.contadorNodos,
+            contadorAristas: this.contadorAristas,
+            nodes: this.nodesData
+              ? this.nodesData.get().map((n) => ({
+                  ...n,
+                  id: Number(n.id),
+                  label: String(n.label ?? n.id),
+                  x: Number.isFinite(Number(n.x)) ? Number(n.x) : 0,
+                  y: Number.isFinite(Number(n.y)) ? Number(n.y) : 0,
+                  fixed: false,
+                }))
+              : [],
+            edges: this.edgesData
+              ? this.edgesData.get().map((e) => ({
+                  id: Number(e.id),
+                  from: Number(e.from),
+                  to: Number(e.to),
+                  label: String(e.label ?? e.peso ?? 1),
+                  peso: Number(e.peso ?? e.label ?? 1),
+                  arrows: { to: { enabled: false } },
+                  directed: false,
+                }))
+              : [],
+          },
+        };
+
+        const jsonStr = JSON.stringify(payload, null, 2);
+        const blob = new Blob([jsonStr], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${nombre}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+
+        URL.revokeObjectURL(url);
+        this.mostrarToast("Grafo exportado correctamente.");
+      } catch (e) {
+        console.error(e);
+        this.mostrarToast("Falló la exportación del JSON.");
+      }
     },
 
     async importarJSON(evt) {
@@ -1275,64 +1347,6 @@ export default {
         this.toast.visible = false;
         this.toast.mensaje = "";
       }, 2600);
-    },
-
-    abrirModalExportar() {
-      this.modal = {
-        abierto: true,
-        tipo: "exportar",
-        titulo: "Nombre del archivo exportado",
-        nombre: "grafo_kruskal",
-        peso: "",
-        x: 0,
-        y: 0,
-        from: null,
-        to: null,
-        editId: null,
-        desdeLabel: "",
-        hastaLabel: "",
-      };
-
-      this.$nextTick(() => {
-        this.$refs.inputExportar?.focus();
-        this.$refs.inputExportar?.select?.();
-      });
-    },
-
-    confirmarExportar() {
-      let nombre = (this.modal.nombre || "").trim();
-      if (!nombre) nombre = "grafo_kruskal";
-
-      if (this.network) {
-        this.network.storePositions();
-      }
-
-      const payload = {
-        version: 1,
-        tipo: "kruskal",
-        modo: this.modo,
-        exportedAt: new Date().toISOString(),
-        state: {
-          contadorNodos: this.contadorNodos,
-          contadorAristas: this.contadorAristas,
-          nodes: this.nodesData.get(),
-          edges: this.edgesData.get(),
-        },
-      };
-
-      const blob = new Blob([JSON.stringify(payload, null, 2)], {
-        type: "application/json",
-      });
-
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `${nombre}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-
-      this.cerrarModal();
-      this.mostrarToast("Grafo exportado correctamente.");
     },
   },
 };

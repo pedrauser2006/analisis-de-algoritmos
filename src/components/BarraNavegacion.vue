@@ -38,6 +38,7 @@
         <div @click="seleccionarAlgoritmo('sorts')">Sorts</div>
         <div @click="seleccionarAlgoritmo('arboles')">Árboles</div>
         <div @click="seleccionarAlgoritmo('kruskal')">Kruskal</div>
+        <div @click="seleccionarAlgoritmo('dijkstra')">Dijkstra</div>
       </div>
     </div>
 
@@ -72,6 +73,7 @@ export default {
         sorts: "Sorts",
         arboles: "Arboles",
         kruskal: "Kruskal",
+        dijkstra: "Dijkstra",
       };
 
       return mapa[this.pestana] || "Algoritmos";
@@ -84,6 +86,7 @@ export default {
         "sorts",
         "arboles",
         "kruskal",
+        "dijkstra",
       ].includes(this.pestana);
     },
   },

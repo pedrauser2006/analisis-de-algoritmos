@@ -74,6 +74,13 @@
           @volver="pestana = 'grafo'"
         />
 
+        <DijkstraVista
+          v-else-if="pestana === 'dijkstra'"
+          :nodes="graphNodes"
+          :edges="graphEdges"
+          @volver="pestana = 'grafo'"
+        />
+
         <ContactoVista v-else-if="pestana === 'contacto'" />
 
         <Home v-else />
@@ -98,6 +105,7 @@ import NorthwestVista from "./vistas/NorthwestVista.vue";
 import SortVista from "./vistas/SortVista.vue";
 import ArbolesVista from "./vistas/ArbolesVista.vue";
 import KruskalVista from "./vistas/KruskalVista.vue";
+import DijkstraVista from "./vistas/DijkstraVista.vue";
 
 export default {
   name: "AplicacionPrincipal",
@@ -116,6 +124,7 @@ export default {
     SortVista,
     ArbolesVista,
     KruskalVista,
+    DijkstraVista,
   },
 
   data() {
@@ -147,7 +156,8 @@ export default {
         vista === "northwest" ||
         vista === "sorts" ||
         vista === "arboles" ||
-        vista === "kruskal"
+        vista === "kruskal" ||
+        vista === "dijkstra"
       ) {
         this.algoritmo = vista;
       }
