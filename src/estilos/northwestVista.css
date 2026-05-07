@@ -622,3 +622,50 @@ th {
 .help:hover {
   background: #2563eb;
 }
+
+/* ===== FIX VISIBILIDAD TEXTOS ===== */
+
+/* textos generales */
+.resultado-card,
+.resultado-card p,
+.resultado-card span,
+.iteraciones-box,
+.iteraciones-box p,
+.iteraciones-box span {
+  color: #0f172a !important;
+}
+
+/* detalle del costo */
+.detalle-costo,
+.resultado-card p {
+  color: #1e293b !important;
+  font-weight: 600;
+}
+
+/* títulos */
+.resultado-card h3,
+.iteraciones-box h3 {
+  color: #0f172a !important;
+}
+
+/* texto dentro de tablas */
+.tabla td,
+.tabla th {
+  color: #0f172a !important;
+}
+
+/* números secundarios */
+.costo,
+.tabla small {
+  color: #475569 !important;
+}
+
+/* iteración */
+.badge-iteracion {
+  color: white !important;
+}
+
+/* botones deshabilitados */
+.iteracion-controles button:disabled {
+  color: #64748b !important;
+}
