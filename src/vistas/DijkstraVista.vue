@@ -76,6 +76,9 @@
       <div v-if="modalConexion" class="modal-dijkstra">
         <div class="modal-contenido">
           <h3>Conectar nodos</h3>
+          <p class="mensaje-direccion">
+            Nota: No se deben poner aristas sin direccionamiento.
+          </p>
 
           <input v-model="pesoConexion" placeholder="Peso" />
 
@@ -467,6 +470,48 @@
       </div>
     </transition>
 
+    <transition name="modal-fade">
+      <div
+        v-if="modalErrorAristasMixtas"
+        class="modal-dijkstra"
+        @click.self="modalErrorAristasMixtas = false"
+      >
+        <div class="modal-contenido modal-error-aristas">
+          <h3>No se puede resolver este ejercicio</h3>
+          <p>
+            No se pueden resolver ejercicios si existen aristas con valores de
+            diferente signo. Se encontraron aristas negativas mientras el resto
+            son positivas.
+          </p>
+
+          <div class="aristas-error-lista">
+            <p><strong>Aristas con valor negativo:</strong></p>
+            <ul>
+              <li v-for="arista in aristasConErrores" :key="arista.id">
+                {{ arista.from }} a {{ arista.to }}:
+                <span class="valor-negativo">{{ arista.peso }}</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="acciones-aristas">
+            <button
+              class="btn-convertir-positivo"
+              @click="convertirTodasAPositivas"
+            >
+              Convertir todas a positivo
+            </button>
+            <button
+              class="btn-convertir-negativo"
+              @click="convertirTodasANegativas"
+            >
+              Convertir todas a negativo
+            </button>
+          </div>
+        </div>
+      </div>
+    </transition>
+
     <div
       v-for="(t, i) in textos"
       :key="i"
@@ -544,6 +589,8 @@ export default {
       resultadoDistancia: 0,
       modalErrorMax: false,
       modalErrorCamposResolver: false,
+      modalErrorAristasMixtas: false,
+      aristasConErrores: [],
     };
   },
   mounted() {
@@ -994,6 +1041,15 @@ export default {
         this.modalErrorCamposResolver = true;
         return;
       }
+
+      // 🔴 VALIDAR ARISTAS MIXTAS
+      const validacion = this.detectarAristasMixtas();
+      if (validacion.hay_error) {
+        this.aristasConErrores = validacion.aristasMixtas;
+        this.modalErrorAristasMixtas = true;
+        return;
+      }
+
       const origen = String(this.origen);
       const destino = String(this.destino);
 
@@ -1329,6 +1385,68 @@ export default {
         };
         this.confirmarVisible = true;
       }
+    },
+
+    detectarAristasMixtas() {
+      const aristas = this.edges.get();
+      if (aristas.length === 0) return null;
+
+      let tienePositivos = false;
+      let tieneNegativos = false;
+      const aristasMixtas = [];
+
+      aristas.forEach((a) => {
+        const peso = this.obtenerPesoArista(a);
+        if (Number.isFinite(peso)) {
+          if (peso > 0) {
+            tienePositivos = true;
+          } else if (peso < 0) {
+            tieneNegativos = true;
+            aristasMixtas.push({ id: a.id, peso, from: a.from, to: a.to });
+          }
+        }
+      });
+
+      if (tienePositivos && tieneNegativos) {
+        return {
+          hay_error: true,
+          aristasMixtas: aristasMixtas,
+        };
+      }
+
+      return { hay_error: false };
+    },
+
+    convertirTodasAPositivas() {
+      const aristas = this.edges.get();
+      const aristasActualizadas = aristas.map((a) => {
+        const peso = this.obtenerPesoArista(a);
+        if (Number.isFinite(peso) && peso < 0) {
+          return {
+            id: a.id,
+            label: String(Math.abs(peso)),
+          };
+        }
+        return a;
+      });
+      this.edges.update(aristasActualizadas);
+      this.modalErrorAristasMixtas = false;
+    },
+
+    convertirTodasANegativas() {
+      const aristas = this.edges.get();
+      const aristasActualizadas = aristas.map((a) => {
+        const peso = this.obtenerPesoArista(a);
+        if (Number.isFinite(peso) && peso > 0) {
+          return {
+            id: a.id,
+            label: String(-peso),
+          };
+        }
+        return a;
+      });
+      this.edges.update(aristasActualizadas);
+      this.modalErrorAristasMixtas = false;
     },
 
     async animarCamino(camino, callback) {

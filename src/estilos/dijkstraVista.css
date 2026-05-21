@@ -71,10 +71,10 @@
 
   background: rgba(0, 0, 0, 0.4);
 
-  overflow-y: auto;
-  padding: 20px;
+  overflow-y: auto; /* 🔥 CLAVE */
+  padding: 20px; /* 🔥 evita cortes */
 
-  z-index: 9999; /* 🔥 ESTA ES LA CLAVE */
+  z-index: 99999;
 }
 
 .modal-contenido {
@@ -459,6 +459,112 @@
   min-width: 22px;
 }
 
+/* MODAL ERROR ARISTAS MIXTAS */
+.modal-contenido.modal-error-aristas {
+  background: linear-gradient(135deg, #fff5f5, #ffe0e0);
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 500px;
+  width: 100%;
+  border: 2px solid #ef4444;
+}
+
+.modal-contenido.modal-error-aristas h3 {
+  color: #dc2626;
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+
+.modal-contenido.modal-error-aristas p {
+  color: #7f1d1d;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.aristas-error-lista {
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 16px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.aristas-error-lista p {
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #dc2626;
+}
+
+.aristas-error-lista ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.aristas-error-lista li {
+  padding: 6px 10px;
+  margin-bottom: 4px;
+  background: #fecaca;
+  border-left: 3px solid #dc2626;
+  border-radius: 4px;
+  color: #7f1d1d;
+  font-size: 14px;
+}
+
+.valor-negativo {
+  font-weight: bold;
+  color: #b91c1c;
+  font-family: monospace;
+}
+
+.acciones-aristas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.btn-convertir-positivo,
+.btn-convertir-negativo {
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-size: 14px;
+}
+
+.btn-convertir-positivo {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white;
+}
+
+.btn-convertir-positivo:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.4);
+}
+
+.btn-convertir-positivo:active {
+  transform: translateY(0);
+}
+
+.btn-convertir-negativo {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+}
+
+.btn-convertir-negativo:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+}
+
+.btn-convertir-negativo:active {
+  transform: translateY(0);
+}
+
 .matriz-modal[class*="matriz-densidad-"] .matriz-tabla thead .matriz-esquina,
 .matriz-modal[class*="matriz-densidad-"]
   .matriz-tabla
@@ -468,4 +574,12 @@
   width: 2.5rem;
   padding-left: 4px;
   padding-right: 4px;
+}
+
+.mensaje-direccion {
+  font-size: 13px;
+  color: #64748b;
+  text-align: center;
+  margin-top: -5px;
+  margin-bottom: 18px;
 }
