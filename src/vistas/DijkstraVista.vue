@@ -265,50 +265,116 @@
         @click.self="mostrarAyuda = false"
       >
         <div class="modal-contenido ayuda">
-          <h2>📘 ¿Cómo usar el Algoritmo de Dijkstra?</h2>
-
-          <div class="ayuda-contenido">
-            <h3>🧩 1. Crear nodos</h3>
+          <div class="ayuda-header">
+            <h2>🚦 Guía rápida de uso</h2>
             <p>
-              Selecciona <b>"Nodo"</b> y haz clic en el lienzo para crear nodos.
-            </p>
-
-            <h3>🔗 2. Conectar nodos</h3>
-            <p>
-              Selecciona <b>"Conectar"</b>, haz clic en dos nodos y define el
-              peso. Puedes elegir la dirección de la conexión: → (ida), ←
-              (vuelta), ↔ (ambos).
-            </p>
-
-            <h3>✏️ 3. Agregar texto</h3>
-            <p>
-              Usa la herramienta <b>"Texto"</b> para añadir anotaciones en el
-              grafo.
-            </p>
-
-            <h3>🖱 4. Mover elementos</h3>
-            <p>Selecciona <b>"Mover"</b> para arrastrar nodos o textos.</p>
-
-            <h3>🗑 5. Eliminar</h3>
-            <p>
-              Con <b>"Borrar"</b> puedes eliminar nodos o textos (con
-              confirmación).
-            </p>
-
-            <h3>▶ 6. Resolver Dijkstra</h3>
-            <p>
-              Presiona el botón ▶, elige nodo origen y destino, y el sistema
-              calculará el camino más corto (o más largo si eliges maximizar).
-            </p>
-
-            <h3>💾 7. Guardar y cargar</h3>
-            <p>
-              Puedes exportar tu grafo en JSON, PNG o PDF, e importar archivos
-              JSON.
+              Aprende a crear y resolver grafos con el algoritmo de Dijkstra.
             </p>
           </div>
 
-          <button class="btn-sec" @click="mostrarAyuda = false">Cerrar</button>
+          <div class="ayuda-grid">
+            <div class="ayuda-card">
+              <span>🧩</span>
+              <div>
+                <h3>Crear nodos</h3>
+                <p>
+                  Selecciona la herramienta <b>"Nodo"</b> y haz clic en el
+                  lienzo para añadir nuevos vértices.
+                </p>
+              </div>
+            </div>
+
+            <div class="ayuda-card">
+              <span>🔗</span>
+              <div>
+                <h3>Conectar nodos</h3>
+                <p>
+                  Usa <b>"Conectar"</b>, selecciona dos nodos y define el peso
+                  de la arista.
+                </p>
+
+                <div class="direccion-box">
+                  <div class="dir-item">
+                    <span>→</span>
+                    Ida
+                  </div>
+
+                  <div class="dir-item">
+                    <span>←</span>
+                    Vuelta
+                  </div>
+
+                  <div class="dir-item">
+                    <span>↔</span>
+                    Ambos sentidos
+                  </div>
+                </div>
+
+                <div class="nota-importante">
+                  ⚠️ Nota: Todas las aristas deben tener dirección definida.
+                  Evita crear conexiones sin direccionamiento.
+                </div>
+              </div>
+            </div>
+
+            <div class="ayuda-card">
+              <span>✏️</span>
+              <div>
+                <h3>Agregar texto</h3>
+                <p>
+                  Usa la herramienta <b>"Texto"</b> para añadir anotaciones o
+                  referencias dentro del grafo.
+                </p>
+              </div>
+            </div>
+
+            <div class="ayuda-card">
+              <span>🖱</span>
+              <div>
+                <h3>Mover elementos</h3>
+                <p>
+                  Con <b>"Mover"</b> puedes arrastrar nodos y textos libremente.
+                </p>
+              </div>
+            </div>
+
+            <div class="ayuda-card">
+              <span>🗑</span>
+              <div>
+                <h3>Eliminar</h3>
+                <p>
+                  La herramienta <b>"Borrar"</b> elimina nodos o textos con
+                  confirmación previa.
+                </p>
+              </div>
+            </div>
+
+            <div class="ayuda-card">
+              <span>▶</span>
+              <div>
+                <h3>Resolver Dijkstra</h3>
+                <p>
+                  Presiona el botón <b>▶</b>, elige el nodo origen y destino, y
+                  el sistema calculará la ruta óptima.
+                </p>
+              </div>
+            </div>
+
+            <div class="ayuda-card">
+              <span>💾</span>
+              <div>
+                <h3>Guardar y cargar</h3>
+                <p>
+                  Exporta tu trabajo en <b>JSON</b>, <b>PNG</b> o <b>PDF</b>, e
+                  importa grafos previamente guardados.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn-sec cerrar-btn" @click="mostrarAyuda = false">
+            Entendido
+          </button>
         </div>
       </div>
     </transition>
