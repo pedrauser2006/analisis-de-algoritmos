@@ -1,0 +1,82 @@
+.grafo {
+  padding: 10px 0 0;
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.titulo {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 900;
+  color: #0b1220;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.top-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.subtitulo {
+  margin: 10px 0 12px;
+  color: #334155;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+
+  width: fit-content;
+  max-width: 100%;
+
+  margin: 12px 0 18px;
+  padding: 10px 16px;
+
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 14px;
+
+  color: #17213a;
+  font-size: 15px;
+  font-weight: 700;
+
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+}
+
+.barra b {
+  font-weight: 900;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(245, 180, 0, 0.18);
+  border: 1px solid rgba(245, 180, 0, 0.35);
+}
+
+.chip-x {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  font-weight: 900;
+  padding: 0;
+  color: #0b1220;
+}

@@ -1,0 +1,61 @@
+@import "./asignacionVista.css";
+
+.kruskal {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: #fce8e8;
+}
+
+.activoCrearNodo {
+  background: #dff5ea !important;
+  color: #146c43 !important;
+  border-color: #16a34a !important;
+}
+
+.aviso-crear-nodo {
+  background: #e8f7ef;
+  border: 1px solid #b7ebca;
+  color: #16603d;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.aceptadaTabla {
+  background: #dcfce7 !important;
+  color: #166534 !important;
+  font-weight: 800;
+}
+
+.rechazadaTabla {
+  background: #fee2e2 !important;
+  color: #991b1b !important;
+  font-weight: 800;
+}
+
+.btn:disabled,
+.btn-sec:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn:disabled:hover,
+.btn-sec:disabled:hover {
+  transform: none;
+}
+.info-kruskal {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: #526487;
+  line-height: 1.5;
+}
+
+.help-divider {
+  margin: 22px 0;
+  border: none;
+  border-top: 1px solid #dbe4f3;
+}

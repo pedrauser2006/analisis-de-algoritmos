@@ -1,0 +1,361 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  z-index: 9999;
+}
+
+/* MODAL GENERAL */
+.modal {
+  width: min(760px, calc(100vw - 40px));
+  background: #ffffff;
+  border-radius: 26px;
+  box-shadow: 0 30px 90px rgba(2, 6, 23, 0.35);
+  overflow: hidden;
+}
+
+.modal-head,
+.help-modal-head,
+.tipo-arista-head,
+.matriz-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 32px 18px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.modal-title,
+.help-modal-head h2,
+.tipo-arista-head h2,
+.matriz-modal-head h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 900;
+  color: #17213a;
+}
+
+.modal-x {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #64748b;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.modal-x:hover {
+  color: #ef4444;
+}
+
+.modal-body {
+  padding: 26px 32px 28px;
+}
+
+.modal-label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: 900;
+  color: #17213a;
+}
+
+.modal-input {
+  width: 100%;
+  height: 66px;
+  padding: 0 22px;
+  border-radius: 22px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 20px;
+  font-weight: 700;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.modal-input::placeholder {
+  color: #94a3b8;
+}
+
+.modal-input:focus {
+  background: #ffffff;
+  border-color: #f5b400;
+  box-shadow: 0 0 0 4px rgba(245, 180, 0, 0.18);
+}
+
+.modal-hint {
+  margin-top: 18px;
+  font-size: 15px;
+  color: #64748b;
+}
+
+.modal .modal-body .modal-error {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  max-width: 100%;
+  min-height: 48px;
+
+  margin: 14px 0 0;
+  padding: 12px 16px;
+
+  box-sizing: border-box;
+
+  border-radius: 14px;
+  border: 1px solid rgba(239, 68, 68, 0.28);
+  border-left: 5px solid #ef4444;
+
+  background: rgba(239, 68, 68, 0.08);
+  color: #dc2626;
+
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: left;
+
+  box-shadow: none;
+}
+
+.modal-actions,
+.help-modal-actions,
+.tipo-arista-actions,
+.matriz-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  padding: 22px 32px 30px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  background: #ffffff;
+}
+
+.modal-actions .btn-sec,
+.modal-actions .btn,
+.help-modal-actions .btn-sec,
+.tipo-arista-actions .btn,
+.tipo-arista-actions .btn-sec,
+.matriz-modal-actions .btn-sec {
+  min-width: 150px;
+  padding: 15px 22px;
+  border-radius: 16px;
+  font-size: 17px;
+}
+
+/* MODAL DE AYUDA */
+.help-modal {
+  width: min(980px, calc(100vw - 42px));
+  max-height: min(86vh, 820px);
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 30px 90px rgba(2, 6, 23, 0.35);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.help-modal-body {
+  padding: 28px 36px;
+  overflow: auto;
+  color: #334155;
+  background: #ffffff;
+}
+
+.help-modal-body section {
+  margin-bottom: 26px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.help-modal-body h3 {
+  margin: 0 0 14px;
+  color: #17213a;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.help-modal-body ul {
+  margin: 0;
+  padding-left: 26px;
+}
+
+.help-modal-body li {
+  margin-bottom: 10px;
+  color: #475569;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.help-modal-body b {
+  color: #17213a;
+  font-weight: 900;
+}
+
+/* MODAL DE MATRIZ */
+.matriz-modal {
+  width: min(1180px, calc(100vw - 48px));
+  max-height: min(90vh, 900px);
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 30px 90px rgba(2, 6, 23, 0.35);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.matriz-modal-head {
+  flex-shrink: 0;
+}
+
+.matriz-modal-head h2 {
+  font-size: 30px;
+}
+
+.matriz-modal-body {
+  padding: 26px 32px;
+  overflow: auto;
+  background: #ffffff;
+}
+
+.matriz-modal-body .panel-body {
+  padding: 0;
+  overflow: visible;
+}
+
+.matriz-modal-body .panel-title {
+  display: none;
+}
+
+.matriz-modal-body .tabla-wrap {
+  max-width: 100%;
+  overflow: auto;
+}
+
+.matriz-modal-body .tabla {
+  width: 100%;
+  min-width: 760px;
+}
+
+.matriz-modal-body .resumen-matriz {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.matriz-modal-actions {
+  flex-shrink: 0;
+}
+
+/* MODAL TIPO DE ARISTA */
+.tipo-arista-modal {
+  width: min(620px, calc(100vw - 36px));
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 30px 90px rgba(2, 6, 23, 0.35);
+  overflow: hidden;
+}
+
+.tipo-arista-body {
+  padding: 28px 32px;
+}
+
+.tipo-arista-texto {
+  margin: 0 0 22px;
+  color: #334155;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.tipo-arista-texto b {
+  color: #0f172a;
+  font-weight: 900;
+}
+
+.tipo-arista-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 18px;
+  border-radius: 18px;
+  background: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  color: #0f172a;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.tipo-arista-preview strong {
+  color: #f5b400;
+}
+
+@media (max-width: 900px) {
+  .matriz-modal {
+    width: calc(100vw - 24px);
+    max-height: 92vh;
+    border-radius: 22px;
+  }
+
+  .matriz-modal-body .resumen-matriz {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .modal,
+  .help-modal,
+  .tipo-arista-modal {
+    width: calc(100vw - 24px);
+    border-radius: 22px;
+  }
+
+  .modal-head,
+  .help-modal-head,
+  .tipo-arista-head,
+  .matriz-modal-head,
+  .modal-body,
+  .help-modal-body,
+  .tipo-arista-body,
+  .matriz-modal-body,
+  .modal-actions,
+  .help-modal-actions,
+  .tipo-arista-actions,
+  .matriz-modal-actions {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .modal-title,
+  .help-modal-head h2,
+  .tipo-arista-head h2,
+  .matriz-modal-head h2 {
+    font-size: 24px;
+  }
+
+  .help-modal-body li {
+    font-size: 16px;
+  }
+
+  .modal-actions,
+  .help-modal-actions,
+  .tipo-arista-actions,
+  .matriz-modal-actions {
+    flex-direction: column;
+  }
+
+  .modal-actions .btn-sec,
+  .modal-actions .btn,
+  .help-modal-actions .btn-sec,
+  .tipo-arista-actions .btn,
+  .tipo-arista-actions .btn-sec,
+  .matriz-modal-actions .btn-sec {
+    width: 100%;
+  }
+}
